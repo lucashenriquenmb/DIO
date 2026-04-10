@@ -1,0 +1,35 @@
+import pandas as pd
+import json
+
+# --- Extract ---
+# Simulamos a extração de dados (substituindo o GET da API)
+users = [
+    {'id': 1, 'name': 'Naruto', 'news': []},
+    {'id': 2, 'name': 'Hinata', 'news': []},
+    {'id': 3, 'name': 'Pyterson', 'news': []},
+    {'id': 4, 'name': 'Pip', 'news': []},
+    {'id': 5, 'name': 'Pep', 'news': []}
+]
+
+print("Usuários extraídos:")
+print(json.dumps(users, indent=2, ensure_ascii=False))
+
+# --- Transform ---
+# Em vez de IA, criamos mensagens fixas de teste
+def generate_fake_news(user):
+    return f"{user['name']}, investir é essencial para garantir um futuro financeiro seguro!"
+
+for user in users:
+    news = generate_fake_news(user)
+    print(f"Mensagem criada para {user['name']}: {news}")
+    user['news'].append({
+        "icon": "https://digitalinnovationone.github.io/santander-dev-week-2023-api/icons/credit.svg",
+        "description": news
+    })
+
+# --- Load ---
+# Salvamos os resultados em um CSV local
+output_df = pd.DataFrame(users)
+output_df.to_csv("SDW2023_output.csv", index=False)
+
+print("Pipeline concluído! Arquivo 'SDW2023_output.csv' gerado com sucesso.")
